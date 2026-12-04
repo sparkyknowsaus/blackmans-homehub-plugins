@@ -63,7 +63,6 @@
       "tags": ["bins", "household", "schedule", "today"],
       "min_hub_version": "1.0.1"
     },
-    
 {
   "type": "plugin",
   "id": "blackmans_health",
@@ -73,8 +72,8 @@
   "author": "HomeHub",
   "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "path": "plugins/health",
-  "sha": "a13588e595c0dab5baea8359c1f73efed181183e",
-  "version": "0.1.0",
+  "sha": "19e7bcd98fada35c80a4b23bff51b651ce601b05",
+  "version": "0.1.1",
   "screenshots": [],
   "tags": ["health", "today"],
   "min_hub_version": "1.0.1"
@@ -88,12 +87,11 @@
   "author": "HomeHub",
   "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "path": "plugins/fuelwatch",
-  "sha": "a13588e595c0dab5baea8359c1f73efed181183e",
-  "version": "0.1.0",
+  "sha": "19e7bcd98fada35c80a4b23bff51b651ce601b05",
+  "version": "0.1.1",
   "screenshots": [],
   "tags": ["fuelwatch", "today"],
   "min_hub_version": "1.0.1"
 }
-
   ]
 }
