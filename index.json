@@ -81,16 +81,16 @@
 {
   "type": "plugin",
   "id": "blackmans_fuelwatch",
-  "name": "FuelWatch WA",
-  "summary": "Household fuel price comparisons and daily history.",
-  "description": "Household fuel price comparisons and daily history.",
+  "name": "Fuel Price Centre",
+  "summary": "WA FuelWatch and NSW FuelCheck household fuel prices.",
+  "description": "Independent interstate fuel profiles, suburb search, price comparisons and persistent daily history.",
   "author": "HomeHub",
   "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "path": "plugins/fuelwatch",
-  "sha": "19e7bcd98fada35c80a4b23bff51b651ce601b05",
-  "version": "0.1.1",
+  "sha": "5514dac6e7254f922e70714aaa551fc699a671de",
+  "version": "0.2.0",
   "screenshots": [],
-  "tags": ["fuelwatch", "today"],
+  "tags": ["fuelwatch", "fuelcheck", "fuel", "today"],
   "min_hub_version": "1.0.1"
 }
   ]
