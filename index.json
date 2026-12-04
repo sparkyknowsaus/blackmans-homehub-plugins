@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Blackman's HomeHub Store",
+  "entries": [
+    {
+      "type": "plugin",
+      "id": "blackmans_countdowns",
+      "name": "HomeHub Countdowns",
+      "summary": "Custom household countdowns on your Today dashboard.",
+      "description": "Display up to six configurable countdowns, sorted by upcoming date, using Australian date formatting and Perth local time.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/countdowns",
+      "sha": "6b192fb580109cc70243951be837d12641e3485b",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": [
+        "countdowns",
+        "calendar",
+        "household",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    }
+  ]
+}
