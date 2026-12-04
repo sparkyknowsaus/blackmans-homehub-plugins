@@ -21,7 +21,12 @@ TZ=ZoneInfo('Australia/Perth')
 BOM_FEED='https://www.bom.gov.au/fwo/IDZ00060.warnings_wa.xml'
 BOM_LINK_HOSTS=frozenset(('bom.gov.au','www.bom.gov.au','reg.bom.gov.au'))
 BOM_PAGE='https://www.bom.gov.au/weather-and-climate/warnings-and-alerts?stateName=Western+Australia'
-FORECAST_PAGE='https://open-meteo.com/'
+BOM_FORECAST_PAGE='https://www.bom.gov.au/location/australia'
+BOM_LOCATIONS={
+    'rockingham':(-32.28,115.73,'https://www.bom.gov.au/location/australia/western-australia/lower-west/bwa_pt055-rockingham'),
+    'garden island':(-32.24,115.68,'https://www.bom.gov.au/places/wa/3N5Z/'),
+}
+FORECAST_CREDIT='Data: Open-Meteo (adapted) · CC BY 4.0: https://creativecommons.org/licenses/by/4.0/'
 LOG=logging.getLogger(__name__)
 _cache={}; _lock=asyncio.Lock()
 class Config(BaseModel):
@@ -50,6 +55,18 @@ def location(cfg):
     return lat,lon
 
 def name(cfg): return cfg['name'] or str(get_setting('WEATHER_LOCATION_NAME',getattr(settings,'weather_location_name','Weather')) or 'Weather')
+def bom_location_page(cfg):
+    # Only link to verified local pages; do not guess BOM's location identifiers.
+    key=' '.join(name(cfg).casefold().split())
+    known=BOM_LOCATIONS.get(key)
+    if known:
+        try:
+            lat,lon=location(cfg)
+            if abs(lat-known[0])<=0.10 and abs(lon-known[1])<=0.10:
+                return known[2]
+        except (ValueError,TypeError,KeyError): pass
+    return BOM_FORECAST_PAGE
+
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         old=urllib.parse.urlparse(req.full_url); new=urllib.parse.urlparse(newurl)
@@ -129,7 +146,7 @@ async def put_config(data:Update,user=Depends(state.edit_user)):
     return state.save(ID,data.revision,data.config.model_dump(mode='json'))
 class HomePlugin(Plugin):
     schedule_minutes=5
-    def __init__(self): super().__init__(id=ID,name='Australian Weather Centre',version='0.1.1')
+    def __init__(self): super().__init__(id=ID,name='Australian Weather Centre',version='0.1.2')
     def routers(self): return [router]
     async def scheduled(self,db):
         cfg=configuration()['config']
@@ -152,7 +169,7 @@ class HomePlugin(Plugin):
                     reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else type(exc).__name__
                     LOG.warning('HomeHub BOM refresh failed: %s',reason)
     async def today_cards(self,user,db):
-        cfg=configuration()['config']; cards=[]; item=fresh('forecast',3600)
+        cfg=configuration()['config']; cards=[]; item=fresh('forecast',3600); local_page=bom_location_page(cfg)
         try:
             if not item or item['location']!=location(cfg) or item['data']['daily']['time'][0]!=datetime.now(TZ).date().isoformat(): item=None
         except (ValueError,TypeError,KeyError,IndexError): item=None
@@ -163,19 +180,20 @@ class HomePlugin(Plugin):
                 desc,icon=condition(c.get('weather_code')); t=number(c.get('temperature_2m')); feels=number(c.get('apparent_temperature')); hi=number(daily('temperature_2m_max')); low=number(daily('temperature_2m_min')); p=number(daily('precipitation_probability_max'),0,100); wind=number(c.get('wind_speed_10m'),0); direction=number(c.get('wind_direction_10m'),0,360); humidity=number(c.get('relative_humidity_2m'),0,100)
                 fmt=lambda v,suffix: f'{v:g}{suffix}' if v is not None else 'Unavailable'
                 lines=[f'{fmt(t,"°C")} · {desc} · feels {fmt(feels,"°C")}',f'High {fmt(hi,"°")} / Low {fmt(low,"°")}',f'Peak hourly rain chance: {p:g}% – {rain(p)}' if p is not None else 'Rain chance unavailable',f'Wind {fmt(wind," km/h")} '+(['N','NE','E','SE','S','SW','W','NW'][round(direction/45)%8] if direction is not None else ''),f'Humidity {fmt(humidity,"%")}']
-            cards.append(card('weather','Weather – '+name(cfg),icon,lines,FORECAST_PAGE))
+            if item: lines.append(FORECAST_CREDIT)
+            cards.append(card('weather','Weather – '+name(cfg),icon,lines,local_page))
         if cfg['uv']:
             uv=number((item['data']['daily'].get('uv_index_max') or [None])[0],0) if item else None
             if uv is None: lines=['UV forecast unavailable']
             else:
                 risk,advice=uv_risk(uv); lines=[f'Peak UV {uv:g} – {risk}',advice]
-            cards.append(card('uv','UV forecast','wb_sunny',lines,FORECAST_PAGE))
+            if uv is not None: lines.append(FORECAST_CREDIT)
+            cards.append(card('uv','UV forecast','wb_sunny',lines,local_page))
         if cfg['warnings']:
-            w=warning_view(); items=w['items']; link=BOM_PAGE
+            w=warning_view(); items=w['items']
             if w['status']!='available': lines=['Warning feed unavailable or stale. Check official BOM warnings.']
-            elif not items: lines=['No items in the WA feed; check official warnings.','Checked '+w['last_checked']]
+            elif not items: lines=['No items in the WA feed; check official warnings.']
             else:
-                lines=[f'{len(items)} item(s) in WA feed',items[0]['title'][:160], 'Tap card for this official warning. All items in Control Centre.','Checked '+w['last_checked']]; link=items[0]['url']
-            lines.append('Bureau of Meteorology · WA-wide, not local all-clear')
-            cards.append(card('warnings','WA weather warnings','warning',lines,link))
+                lines=[f'{len(items)} item(s) in WA feed',items[0]['title'][:160], 'All warnings in Control Centre.']
+            cards.append(card('warnings','WA weather warnings','warning',lines,local_page))
         return cards
