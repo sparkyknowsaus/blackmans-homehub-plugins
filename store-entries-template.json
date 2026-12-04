@@ -1,0 +1,74 @@
+[
+  {
+    "type": "plugin",
+    "id": "blackmans_weather",
+    "name": "Australian Weather Centre",
+    "summary": "Weather and UV forecasts with WA suburb/postcode search and Bureau of Meteorology warnings.",
+    "description": "Weather and UV forecasts with WA suburb/postcode search and Bureau of Meteorology warnings.",
+    "author": "HomeHub",
+    "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+    "path": "plugins/weather",
+    "sha": "REPLACE_WITH_SOURCE_COMMIT_SHA",
+    "version": "0.1.3",
+    "screenshots": [],
+    "tags": [
+      "weather",
+      "today"
+    ],
+    "min_hub_version": "1.0.1"
+  },
+  {
+    "type": "plugin",
+    "id": "blackmans_notes",
+    "name": "Household Notes",
+    "summary": "Shared plain-text household notes with optional Today pinning.",
+    "description": "Shared plain-text household notes with optional Today pinning.",
+    "author": "HomeHub",
+    "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+    "path": "plugins/notes",
+    "sha": "REPLACE_WITH_SOURCE_COMMIT_SHA",
+    "version": "0.1.0",
+    "screenshots": [],
+    "tags": [
+      "notes",
+      "today"
+    ],
+    "min_hub_version": "1.0.1"
+  },
+  {
+    "type": "plugin",
+    "id": "blackmans_shortcuts",
+    "name": "Application Shortcuts",
+    "summary": "Shared HTTPS shortcuts and optional HomeHub Control Centre Today card.",
+    "description": "Shared HTTPS shortcuts and optional HomeHub Control Centre Today card.",
+    "author": "HomeHub",
+    "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+    "path": "plugins/shortcuts",
+    "sha": "REPLACE_WITH_SOURCE_COMMIT_SHA",
+    "version": "0.1.0",
+    "screenshots": [],
+    "tags": [
+      "shortcuts",
+      "today"
+    ],
+    "min_hub_version": "1.0.1"
+  },
+  {
+    "type": "plugin",
+    "id": "blackmans_summaries",
+    "name": "Household Service Summaries",
+    "summary": "Personal Paperless counts and administrator-only Plex and Seerr summaries.",
+    "description": "Personal Paperless counts and administrator-only Plex and Seerr summaries.",
+    "author": "HomeHub",
+    "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+    "path": "plugins/summaries",
+    "sha": "REPLACE_WITH_SOURCE_COMMIT_SHA",
+    "version": "0.1.0",
+    "screenshots": [],
+    "tags": [
+      "summaries",
+      "today"
+    ],
+    "min_hub_version": "1.0.1"
+  }
+]

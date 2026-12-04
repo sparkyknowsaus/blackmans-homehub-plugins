@@ -1,0 +1,21 @@
+{
+  "id": "blackmans_shortcuts",
+  "name": "Application Shortcuts",
+  "version": "0.1.0",
+  "description": "Shared HTTPS shortcuts and optional HomeHub Control Centre Today card.",
+  "author": "HomeHub",
+  "min_hub_version": "1.0.1",
+  "entry_point": "fh_plugin_blackmans_shortcuts.plugin:HomePlugin",
+  "settings": [
+    {
+      "key": "BLACKMANS_SHORTCUTS_MANAGER_URL",
+      "label": "Control Centre URL (optional)",
+      "type": "url",
+      "required": false
+    }
+  ],
+  "hosts": [],
+  "capabilities": [],
+  "package": ".",
+  "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins"
+}

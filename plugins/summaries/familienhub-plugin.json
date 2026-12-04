@@ -1,0 +1,45 @@
+{
+  "id": "blackmans_summaries",
+  "name": "Household Service Summaries",
+  "version": "0.1.0",
+  "description": "Personal Paperless counts and administrator-only Plex and Seerr summaries.",
+  "author": "HomeHub",
+  "min_hub_version": "1.0.1",
+  "entry_point": "fh_plugin_blackmans_summaries.plugin:HomePlugin",
+  "settings": [
+    {
+      "key": "BLACKMANS_SUMMARIES_PLEX_URL",
+      "label": "Plex internal URL",
+      "type": "url",
+      "required": false
+    },
+    {
+      "key": "BLACKMANS_SUMMARIES_PLEX_TOKEN",
+      "label": "Plex access token (restricted account recommended)",
+      "type": "password",
+      "required": false
+    },
+    {
+      "key": "BLACKMANS_SUMMARIES_PLEX_SECTIONS",
+      "label": "Plex library IDs (1\u20134 comma-separated)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "BLACKMANS_SUMMARIES_PLEX_PUBLIC_URL",
+      "label": "Plex HTTPS browser address",
+      "type": "url",
+      "required": false
+    },
+    {
+      "key": "BLACKMANS_SUMMARIES_SEERR_PUBLIC_URL",
+      "label": "Seerr HTTPS browser address",
+      "type": "url",
+      "required": false
+    }
+  ],
+  "hosts": [],
+  "capabilities": [],
+  "package": ".",
+  "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins"
+}

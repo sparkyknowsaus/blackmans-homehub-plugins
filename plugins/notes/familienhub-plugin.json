@@ -1,0 +1,21 @@
+{
+  "id": "blackmans_notes",
+  "name": "Household Notes",
+  "version": "0.1.0",
+  "description": "Shared plain-text household notes with optional Today pinning.",
+  "author": "HomeHub",
+  "min_hub_version": "1.0.1",
+  "entry_point": "fh_plugin_blackmans_notes.plugin:HomePlugin",
+  "settings": [
+    {
+      "key": "BLACKMANS_NOTES_MANAGER_URL",
+      "label": "Control Centre URL (optional)",
+      "type": "url",
+      "required": false
+    }
+  ],
+  "hosts": [],
+  "capabilities": [],
+  "package": ".",
+  "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins"
+}

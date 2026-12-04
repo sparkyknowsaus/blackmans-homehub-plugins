@@ -1,15 +1,16 @@
 {
   "id": "blackmans_weather",
   "name": "Australian Weather Centre",
-  "version": "0.1.2",
-  "description": "Three configurable Today cards for Australian weather, UV and Western Australia Bureau of Meteorology warnings.",
+  "version": "0.1.3",
+  "description": "Weather and UV forecasts with WA suburb/postcode search and Bureau of Meteorology warnings.",
   "author": "HomeHub",
   "min_hub_version": "1.0.1",
   "entry_point": "fh_plugin_blackmans_weather.plugin:HomePlugin",
   "settings": [],
   "hosts": [
     "api.open-meteo.com",
-    "www.bom.gov.au"
+    "www.bom.gov.au",
+    "geocoding-api.open-meteo.com"
   ],
   "capabilities": [],
   "package": ".",

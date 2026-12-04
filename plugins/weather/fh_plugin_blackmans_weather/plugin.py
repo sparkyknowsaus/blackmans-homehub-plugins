@@ -8,7 +8,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 from app.plugins import Plugin, get_setting
 from app.core.security import get_current_user
@@ -26,7 +26,9 @@ BOM_LOCATIONS={
     'rockingham':(-32.28,115.73,'https://www.bom.gov.au/location/australia/western-australia/lower-west/bwa_pt055-rockingham'),
     'garden island':(-32.24,115.68,'https://www.bom.gov.au/places/wa/3N5Z/'),
 }
-FORECAST_CREDIT='Data: Open-Meteo (adapted) · CC BY 4.0: https://creativecommons.org/licenses/by/4.0/'
+FORECAST_CREDIT='Open-Meteo (adapted) · CC BY 4.0 · https://open-meteo.com/'
+GEOCODE='https://geocoding-api.open-meteo.com/v1/search'
+_location_last=None
 LOG=logging.getLogger(__name__)
 _cache={}; _lock=asyncio.Lock()
 class Config(BaseModel):
@@ -45,13 +47,58 @@ class Update(BaseModel):
     revision:int=Field(ge=0)
     config:Config
 
+def wa_bounds(lat,lon):
+    # Bounding box is a sanity check, not an exact state boundary.
+    return -36<=lat<=-13 and 112<=lon<=129.01
+
+class LocationQuery(BaseModel):
+    model_config=ConfigDict(extra='forbid',str_strip_whitespace=True)
+    query:str=Field(min_length=3,max_length=80)
+
+def search_locations(query):
+    # Permit the common "Rockingham, WA" form as well as bare names/postcodes.
+    query=query.strip()
+    for suffix in (', western australia', ', wa', ' western australia', ' wa'):
+        if query.casefold().endswith(suffix):
+            query=query[:-len(suffix)].strip(); break
+    if len(query)<3: return []
+    url=GEOCODE+'?'+urllib.parse.urlencode(dict(name=query,countryCode='AU',count=100,language='en',format='json'))
+    obj=json.loads(download(url,262144))
+    if not isinstance(obj,dict) or obj.get('error'): raise ValueError('Invalid location response')
+    rows=obj.get('results',[])
+    if not isinstance(rows,list) or len(rows)>100: raise ValueError('Invalid location results')
+    result=[]; seen=set()
+    for row in rows:
+        if not isinstance(row,dict) or row.get('country_code')!='AU' or row.get('admin1')!='Western Australia': continue
+        label=row.get('name')
+        lat=row.get('latitude'); lon=row.get('longitude')
+        if not isinstance(label,str) or not label.strip() or any(ord(c)<32 for c in label): continue
+        if number(lat) is None or number(lon) is None or not wa_bounds(lat,lon): continue
+        key=(label.casefold(),lat,lon)
+        if key in seen: continue
+        seen.add(key)
+        postcodes=row.get('postcodes',[])
+        postcode=', '.join(dict.fromkeys(x for x in postcodes[:10] if isinstance(x,str) and len(x)==4 and x.isascii() and x.isdigit())) if isinstance(postcodes,list) else ''
+        result.append(dict(name=label.strip()[:60],region='WA',latitude=lat,longitude=lon,postcodes=postcode))
+        if len(result)>=20: break
+    return result
+
+@router.post('/locations')
+async def locations(data:LocationQuery,user=Depends(state.edit_user)):
+    global _location_last
+    t=time.monotonic()
+    if _location_last is not None and t-_location_last<3: raise HTTPException(429,'Please wait a moment before another suburb search.')
+    _location_last=t
+    try: return {'locations':await asyncio.to_thread(search_locations,data.query)}
+    except Exception: raise HTTPException(502,'Location search unavailable. Enter WA coordinates manually.') from None
+
 def configuration(): return state.read(ID,Config().model_dump(mode='json'))
 def location(cfg):
     lat=cfg['latitude']; lon=cfg['longitude']
     if lat is None:
         lat=get_setting('WEATHER_LATITUDE',getattr(settings,'weather_latitude',None)); lon=get_setting('WEATHER_LONGITUDE',getattr(settings,'weather_longitude',None))
     lat,lon=float(lat),float(lon)
-    if not -90<=lat<=90 or not -180<=lon<=180: raise ValueError('Invalid weather location')
+    if not wa_bounds(lat,lon): raise ValueError('Weather location outside WA coverage')
     return lat,lon
 
 def name(cfg): return cfg['name'] or str(get_setting('WEATHER_LOCATION_NAME',getattr(settings,'weather_location_name','Weather')) or 'Weather')
@@ -137,16 +184,18 @@ def warning_view():
 
 @router.get('/config')
 async def get_config(user=Depends(get_current_user)):
-    d=configuration(); d['editable']=state.can_edit(user); d['effective_name']=name(d['config']); d['warnings']=warning_view()
+    d=configuration(); d['editable']=state.can_edit(user); d['effective_name']=name(d['config']); d['warnings']=warning_view(); d['forecast_link']=bom_location_page(d['config'])
     try: d['effective_coordinates']=location(d['config'])
     except (ValueError,TypeError): d['effective_coordinates']=None
     return d
 @router.put('/config')
 async def put_config(data:Update,user=Depends(state.edit_user)):
+    if data.config.latitude is not None and not wa_bounds(data.config.latitude,data.config.longitude):
+        raise HTTPException(422,'Enter coordinates within Western Australia.')
     return state.save(ID,data.revision,data.config.model_dump(mode='json'))
 class HomePlugin(Plugin):
     schedule_minutes=5
-    def __init__(self): super().__init__(id=ID,name='Australian Weather Centre',version='0.1.2')
+    def __init__(self): super().__init__(id=ID,name='Australian Weather Centre',version='0.1.3')
     def routers(self): return [router]
     async def scheduled(self,db):
         cfg=configuration()['config']
@@ -194,6 +243,6 @@ class HomePlugin(Plugin):
             if w['status']!='available': lines=['Warning feed unavailable or stale. Check official BOM warnings.']
             elif not items: lines=['No items in the WA feed; check official warnings.']
             else:
-                lines=[f'{len(items)} item(s) in WA feed',items[0]['title'][:160], 'All warnings in Control Centre.']
-            cards.append(card('warnings','WA weather warnings','warning',lines,local_page))
+                lines=[f'{len(items)} item(s) in WA feed',items[0]['title'][:160], 'Source: Bureau of Meteorology. All warnings in Control Centre.']
+            cards.append(card('warnings','WA weather warnings','warning',lines,items[0]['url'] if w['status']=='available' and items else BOM_PAGE))
         return cards
