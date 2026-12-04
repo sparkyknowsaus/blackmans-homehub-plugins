@@ -1,8 +1,8 @@
 {
   "id": "blackmans_countdowns",
   "name": "HomeHub Countdowns",
-  "version": "0.2.0",
-  "description": "Personal calendar countdowns with dedicated event selection.",
+  "version": "0.3.0",
+  "description": "Five shared household calendar countdowns with personal and household event selection and existing selection migration.",
   "author": "HomeHub",
   "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "min_hub_version": "1.0.1",

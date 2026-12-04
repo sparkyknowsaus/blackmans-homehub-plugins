@@ -1,0 +1,21 @@
+{
+  "id": "blackmans_vehicles",
+  "name": "Household Vehicles",
+  "version": "0.1.0",
+  "description": "Shared two-vehicle service and registration date tracker. No odometer tracking or reminders.",
+  "author": "HomeHub",
+  "min_hub_version": "1.0.1",
+  "entry_point": "fh_plugin_blackmans_vehicles.plugin:HomePlugin",
+  "settings": [
+    {
+      "key": "BLACKMANS_VEHICLES_MANAGER_URL",
+      "label": "Control Centre URL (optional)",
+      "type": "url",
+      "required": false
+    }
+  ],
+  "hosts": [],
+  "capabilities": [],
+  "package": ".",
+  "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins"
+}

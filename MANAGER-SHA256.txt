@@ -1,0 +1,1 @@
+0d0658b8b61200590a1c2e9714cc4b93903400f92e1b5d52b2edcd92e38172bb  plugins/countdowns/manager.html

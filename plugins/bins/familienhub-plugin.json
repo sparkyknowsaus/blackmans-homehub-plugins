@@ -1,0 +1,21 @@
+{
+  "id": "blackmans_bins",
+  "name": "Bin Collection",
+  "version": "0.1.0",
+  "description": "Shared recurring bin collection calendar with configurable bin types, dates, frequencies, exceptions and optional reminders.",
+  "author": "HomeHub",
+  "min_hub_version": "1.0.1",
+  "entry_point": "fh_plugin_blackmans_bins.plugin:HomePlugin",
+  "settings": [
+    {
+      "key": "BLACKMANS_BINS_MANAGER_URL",
+      "label": "Control Centre URL (optional)",
+      "type": "url",
+      "required": false
+    }
+  ],
+  "hosts": [],
+  "capabilities": [],
+  "package": ".",
+  "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins"
+}
