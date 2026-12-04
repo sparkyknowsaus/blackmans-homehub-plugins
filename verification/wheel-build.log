@@ -1,0 +1,17 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./plugins/health
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing ./plugins/fuelwatch
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: fh-plugin-blackmans-health, fh-plugin-blackmans-fuelwatch
+  Building wheel for fh-plugin-blackmans-health (pyproject.toml): started
+  Building wheel for fh-plugin-blackmans-health (pyproject.toml): finished with status 'done'
+  Created wheel for fh-plugin-blackmans-health: filename=fh_plugin_blackmans_health-0.1.0-py3-none-any.whl size=3446 sha256=e3b8f343c41427a32246989bbbcd7b756561470947810632c0e8f2de423ff9be
+  Stored in directory: /tmp/pip-ephem-wheel-cache-gykbe6t2/wheels/35/02/28/2ad31372532cafcea53e8b9eee474a9424e8f6a92b44ecd899
+  Building wheel for fh-plugin-blackmans-fuelwatch (pyproject.toml): started
+  Building wheel for fh-plugin-blackmans-fuelwatch (pyproject.toml): finished with status 'done'
+  Created wheel for fh-plugin-blackmans-fuelwatch: filename=fh_plugin_blackmans_fuelwatch-0.1.0-py3-none-any.whl size=7254 sha256=4f25879cf0adbe73df2eb622fc75f8f187b588407f48d609a9726b5d09bda5a5
+  Stored in directory: /tmp/pip-ephem-wheel-cache-gykbe6t2/wheels/32/18/77/bcaa917ee2ee04768fcc88c783492b8fc3b734543e1ed2175f
+Successfully built fh-plugin-blackmans-health fh-plugin-blackmans-fuelwatch

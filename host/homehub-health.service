@@ -1,0 +1,14 @@
+[Unit]
+Description=HomeHub read-only host health snapshot
+After=docker.service
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/lib/homehub-health/collect.py
+TimeoutStartSec=90
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/homehub-health
+UMask=0077

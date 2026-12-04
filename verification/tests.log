@@ -1,0 +1,50 @@
+test_authentication (test_batch.BatchTests.test_authentication) ... ok
+test_bin_reminder_dedup (test_batch.BatchTests.test_bin_reminder_dedup) ... ok
+test_bins_cycles (test_batch.BatchTests.test_bins_cycles) ... ok
+test_bins_exceptions (test_batch.BatchTests.test_bins_exceptions) ... ok
+test_config_roles (test_batch.BatchTests.test_config_roles) ... ok
+test_countdown_caldav_direct_deletion_and_expiration (test_batch.BatchTests.test_countdown_caldav_direct_deletion_and_expiration) ... Countdown direct verification unavailable: OSError
+ok
+test_countdown_hub_deletion_and_conflict (test_batch.BatchTests.test_countdown_hub_deletion_and_conflict) ... ok
+test_countdown_legacy_migration_shared_private (test_batch.BatchTests.test_countdown_legacy_migration_shared_private) ... Countdown source refresh unavailable: RuntimeError
+ok
+test_countdown_recurring_and_stale_cas (test_batch.BatchTests.test_countdown_recurring_and_stale_cas) ... ok
+test_manifests_and_entrypoints (test_batch.BatchTests.test_manifests_and_entrypoints) ... ok
+test_vehicle_dates (test_batch.BatchTests.test_vehicle_dates) ... ok
+test_vehicle_shared (test_batch.BatchTests.test_vehicle_shared) ... ok
+test_vehicle_validation (test_batch.BatchTests.test_vehicle_validation) ... ok
+test_warning_parser (test_batch.BatchTests.test_warning_parser) ... ok
+test_weather_partial_null (test_batch.BatchTests.test_weather_partial_null) ... ok
+test_weather_refresh_and_failure (test_batch.BatchTests.test_weather_refresh_and_failure) ... HomeHub BOM refresh failed: OSError
+ok
+test_weather_values (test_batch.BatchTests.test_weather_values) ... ok
+test_fuel_roles_and_conflict (test_batch2.TestBatch2.test_fuel_roles_and_conflict) ... ok
+test_fuel_validation (test_batch2.TestBatch2.test_fuel_validation) ... ok
+test_future_not_history (test_batch2.TestBatch2.test_future_not_history) ... ok
+test_health_backup_age (test_batch2.TestBatch2.test_health_backup_age) ... ok
+test_health_roles (test_batch2.TestBatch2.test_health_roles) ... ok
+test_health_stale_invalid (test_batch2.TestBatch2.test_health_stale_invalid) ... ok
+test_history_and_scope (test_batch2.TestBatch2.test_history_and_scope) ... ok
+test_host_backup (test_batch2.TestBatch2.test_host_backup) ... ok
+test_host_docker (test_batch2.TestBatch2.test_host_docker) ... ok
+test_host_snapshot_atomic (test_batch2.TestBatch2.test_host_snapshot_atomic) ... ok
+test_observed_metro_feed_contract (test_batch2.TestBatch2.test_observed_metro_feed_contract) ... ok
+test_parse_distance_restrictions (test_batch2.TestBatch2.test_parse_distance_restrictions) ... ok
+test_parser_rejects_invalid (test_batch2.TestBatch2.test_parser_rejects_invalid) ... ok
+test_price_period (test_batch2.TestBatch2.test_price_period) ... ok
+test_refresh_and_failure (test_batch2.TestBatch2.test_refresh_and_failure) ... FuelWatch refresh failed: OSError
+FuelWatch refresh failed: OSError
+ok
+test_tomorrow_advice (test_batch2.TestBatch2.test_tomorrow_advice) ... ok
+test_bad_link_fails_closed (test_weather_hotfix.WeatherHotfixTests.test_bad_link_fails_closed) ... ok
+test_card_timestamp_removed_and_attribution_retained (test_weather_hotfix.WeatherHotfixTests.test_card_timestamp_removed_and_attribution_retained) ... ok
+test_feed_redirect_policy_unchanged (test_weather_hotfix.WeatherHotfixTests.test_feed_redirect_policy_unchanged) ... ok
+test_link_allowlist (test_weather_hotfix.WeatherHotfixTests.test_link_allowlist) ... ok
+test_regional_feed_fixture (test_weather_hotfix.WeatherHotfixTests.test_regional_feed_fixture) ... ok
+test_all_cards_link_and_warning_details_retained (test_weather_links.WeatherLinksTests.test_all_cards_link_and_warning_details_retained) ... ok
+test_known_locations_and_unknown (test_weather_links.WeatherLinksTests.test_known_locations_and_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.319s
+
+OK

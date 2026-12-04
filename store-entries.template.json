@@ -1,0 +1,38 @@
+[
+  {
+    "type": "plugin",
+    "id": "blackmans_health",
+    "name": "Private Server Health",
+    "summary": "Administrator-only read-only host health summary.",
+    "description": "Administrator-only read-only host health summary.",
+    "author": "HomeHub",
+    "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+    "path": "plugins/health",
+    "sha": "__BATCH2_COMMIT_SHA__",
+    "version": "0.1.0",
+    "screenshots": [],
+    "tags": [
+      "health",
+      "today"
+    ],
+    "min_hub_version": "1.0.1"
+  },
+  {
+    "type": "plugin",
+    "id": "blackmans_fuelwatch",
+    "name": "FuelWatch WA",
+    "summary": "Household fuel price comparisons and daily history.",
+    "description": "Household fuel price comparisons and daily history.",
+    "author": "HomeHub",
+    "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+    "path": "plugins/fuelwatch",
+    "sha": "__BATCH2_COMMIT_SHA__",
+    "version": "0.1.0",
+    "screenshots": [],
+    "tags": [
+      "fuelwatch",
+      "today"
+    ],
+    "min_hub_version": "1.0.1"
+  }
+]

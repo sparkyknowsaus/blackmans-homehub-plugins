@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh HomeHub host health snapshot
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=2min
+AccuracySec=10s
+Unit=homehub-health.service
+[Install]
+WantedBy=timers.target
