@@ -1,17 +1,10 @@
 WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
-Processing ./plugins/health
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
 Processing ./plugins/fuelwatch
   Preparing metadata (pyproject.toml): started
   Preparing metadata (pyproject.toml): finished with status 'done'
-Building wheels for collected packages: fh-plugin-blackmans-health, fh-plugin-blackmans-fuelwatch
-  Building wheel for fh-plugin-blackmans-health (pyproject.toml): started
-  Building wheel for fh-plugin-blackmans-health (pyproject.toml): finished with status 'done'
-  Created wheel for fh-plugin-blackmans-health: filename=fh_plugin_blackmans_health-0.1.1-py3-none-any.whl size=3696 sha256=c73174a4dbbe6eb6872fec658a200e44e3db9eb7e082dd985c9f4f755fdf71fe
-  Stored in directory: /tmp/pip-ephem-wheel-cache-tti2mehe/wheels/c4/fd/ee/c6df7c9bd527a331b016af05e5ccfdc13c99baa60034c7df52
+Building wheels for collected packages: fh-plugin-blackmans-fuelwatch
   Building wheel for fh-plugin-blackmans-fuelwatch (pyproject.toml): started
   Building wheel for fh-plugin-blackmans-fuelwatch (pyproject.toml): finished with status 'done'
-  Created wheel for fh-plugin-blackmans-fuelwatch: filename=fh_plugin_blackmans_fuelwatch-0.1.1-py3-none-any.whl size=7503 sha256=7233cd9ad99dcc6951898074262ea5ccf3f5ec60d6fae1889f9591607b27ecfc
-  Stored in directory: /tmp/pip-ephem-wheel-cache-tti2mehe/wheels/07/8a/8f/a7b9bb1543d4d9fa884b92e855d5a0160104e3b830c3517f16
-Successfully built fh-plugin-blackmans-health fh-plugin-blackmans-fuelwatch
+  Created wheel for fh-plugin-blackmans-fuelwatch: filename=fh_plugin_blackmans_fuelwatch-0.2.0-py3-none-any.whl size=11358 sha256=ec1629e3a288d765cc89c20885b62afb96c10cf02a602ef7d0ffce783c42ccd8
+  Stored in directory: /tmp/pip-ephem-wheel-cache-9_599ykq/wheels/ab/21/51/69353f78f0a56d1ec82da88cc1e4eb0a7eb3751e7b70a70940
+Successfully built fh-plugin-blackmans-fuelwatch

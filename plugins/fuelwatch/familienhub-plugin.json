@@ -1,14 +1,31 @@
 {
   "id": "blackmans_fuelwatch",
-  "name": "FuelWatch WA",
-  "version": "0.1.1",
-  "description": "Household fuel price comparisons and daily history.",
+  "name": "Fuel Price Centre",
+  "version": "0.2.0",
+  "description": "WA FuelWatch and NSW FuelCheck household prices and independent daily history.",
   "author": "HomeHub",
   "min_hub_version": "1.0.1",
   "entry_point": "fh_plugin_blackmans_fuelwatch.plugin:HomePlugin",
-  "settings": [],
+  "settings": [
+    {
+      "key": "BLACKMANS_FUELWATCH_NSW_KEY",
+      "label": "NSW FuelCheck API key",
+      "type": "password",
+      "required": false,
+      "help": "Optional for WA-only profiles. Enter the approved NSW API credential locally."
+    },
+    {
+      "key": "BLACKMANS_FUELWATCH_NSW_SECRET",
+      "label": "NSW FuelCheck API secret",
+      "type": "password",
+      "required": false,
+      "help": "Optional for WA-only profiles. Enter the approved NSW API credential locally."
+    }
+  ],
   "hosts": [
-    "www.fuelwatch.wa.gov.au"
+    "www.fuelwatch.wa.gov.au",
+    "api.onegov.nsw.gov.au",
+    "geocoding-api.open-meteo.com"
   ],
   "capabilities": [],
   "package": ".",

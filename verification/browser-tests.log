@@ -1,0 +1,13 @@
+FuelWatch refresh failed for product 1 / today: OSError
+FuelWatch refresh failed for product 1 / tomorrow: OSError
+PASS: browser sign-in, private event selection and migration
+PASS: vehicle browser entry, urgency and reload
+PASS: weather card toggles, source attribution links and safe unavailable status
+PASS: bin browser configuration and preview
+PASS: administrator health snapshot and metrics
+PASS: fuel profile save, reload and unavailable state
+PASS: fuel prices and station map link
+PASS: interstate location selection, NSW profile save and missing credential status
+PASS: cross-account shared edit and restricted settings
+PASS: server tab hidden and fuel settings read-only for child
+PASS: mobile viewport, no JavaScript exceptions
