@@ -1,4 +1,3 @@
-
 {
   "version": 1,
   "name": "Blackman's HomeHub Store",
@@ -15,24 +14,32 @@
       "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
       "version": "0.3.0",
       "screenshots": [],
-      "tags": ["countdowns", "calendar", "household", "today"],
+      "tags": [
+        "countdowns",
+        "calendar",
+        "household",
+        "today"
+      ],
       "min_hub_version": "1.0.1"
     },
-{
-  "type": "plugin",
-  "id": "blackmans_weather",
-  "name": "Australian Weather Centre",
-  "summary": "Australian weather, UV and WA warning cards.",
-  "description": "Three configurable Today cards for weather, UV forecasts and Bureau of Meteorology warnings.",
-  "author": "HomeHub",
-  "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
-  "path": "plugins/weather",
-  "sha": "6fd47ba15f3c1365f2787420f2e2046fed122247",
-  "version": "0.1.2",
-  "screenshots": [],
-  "tags": ["weather", "uv", "warnings", "today"],
-  "min_hub_version": "1.0.1"
-},
+    {
+      "type": "plugin",
+      "id": "blackmans_weather",
+      "name": "Australian Weather Centre",
+      "summary": "Weather and UV forecasts with WA suburb/postcode search and Bureau of Meteorology warnings.",
+      "description": "Weather and UV forecasts with WA suburb/postcode search and Bureau of Meteorology warnings.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/weather",
+      "sha": "5c28f58a2b66a7f354f132d6d9e822251f47df2b",
+      "version": "0.1.3",
+      "screenshots": [],
+      "tags": [
+        "weather",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    },
     {
       "type": "plugin",
       "id": "blackmans_vehicles",
@@ -45,7 +52,12 @@
       "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
       "version": "0.1.0",
       "screenshots": [],
-      "tags": ["vehicles", "service", "registration", "today"],
+      "tags": [
+        "vehicles",
+        "service",
+        "registration",
+        "today"
+      ],
       "min_hub_version": "1.0.1"
     },
     {
@@ -60,38 +72,105 @@
       "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
       "version": "0.1.0",
       "screenshots": [],
-      "tags": ["bins", "household", "schedule", "today"],
+      "tags": [
+        "bins",
+        "household",
+        "schedule",
+        "today"
+      ],
       "min_hub_version": "1.0.1"
     },
-{
-  "type": "plugin",
-  "id": "blackmans_health",
-  "name": "Private Server Health",
-  "summary": "Administrator-only read-only host health summary.",
-  "description": "Administrator-only read-only host health summary.",
-  "author": "HomeHub",
-  "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
-  "path": "plugins/health",
-  "sha": "19e7bcd98fada35c80a4b23bff51b651ce601b05",
-  "version": "0.1.1",
-  "screenshots": [],
-  "tags": ["health", "today"],
-  "min_hub_version": "1.0.1"
-},
-{
-  "type": "plugin",
-  "id": "blackmans_fuelwatch",
-  "name": "Fuel Price Centre",
-  "summary": "WA FuelWatch and NSW FuelCheck household fuel prices.",
-  "description": "Independent interstate fuel profiles, suburb search, price comparisons and persistent daily history.",
-  "author": "HomeHub",
-  "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
-  "path": "plugins/fuelwatch",
-  "sha": "2cdb5a614e8ca08b5a6479d07bd815fb2fd70120",
-  "version": "0.2.1",
-  "screenshots": [],
-  "tags": ["fuelwatch", "fuelcheck", "fuel", "today"],
-  "min_hub_version": "1.0.1"
-}
+    {
+      "type": "plugin",
+      "id": "blackmans_health",
+      "name": "Private Server Health",
+      "summary": "Administrator-only read-only host health summary.",
+      "description": "Administrator-only read-only host health summary.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/health",
+      "sha": "19e7bcd98fada35c80a4b23bff51b651ce601b05",
+      "version": "0.1.1",
+      "screenshots": [],
+      "tags": [
+        "health",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_fuelwatch",
+      "name": "Fuel Price Centre",
+      "summary": "WA FuelWatch and NSW FuelCheck household fuel prices.",
+      "description": "Independent interstate fuel profiles, suburb search, price comparisons and persistent daily history.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/fuelwatch",
+      "sha": "2cdb5a614e8ca08b5a6479d07bd815fb2fd70120",
+      "version": "0.2.1",
+      "screenshots": [],
+      "tags": [
+        "fuelwatch",
+        "fuelcheck",
+        "fuel",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_notes",
+      "name": "Household Notes",
+      "summary": "Shared plain-text household notes with optional Today pinning.",
+      "description": "Shared plain-text household notes with optional Today pinning.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/notes",
+      "sha": "5c28f58a2b66a7f354f132d6d9e822251f47df2b",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": [
+        "notes",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_shortcuts",
+      "name": "Application Shortcuts",
+      "summary": "Shared HTTPS shortcuts and optional HomeHub Control Centre Today card.",
+      "description": "Shared HTTPS shortcuts and optional HomeHub Control Centre Today card.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/shortcuts",
+      "sha": "5c28f58a2b66a7f354f132d6d9e822251f47df2b",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": [
+        "shortcuts",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_summaries",
+      "name": "Household Service Summaries",
+      "summary": "Personal Paperless counts and administrator-only Plex and Seerr summaries.",
+      "description": "Personal Paperless counts and administrator-only Plex and Seerr summaries.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/summaries",
+      "sha": "5c28f58a2b66a7f354f132d6d9e822251f47df2b",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": [
+        "summaries",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    }
   ]
 }
