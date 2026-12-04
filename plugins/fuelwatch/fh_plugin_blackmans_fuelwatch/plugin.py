@@ -89,12 +89,26 @@ def parse(raw,expected,product):
         result.append(dict(name=name[:120],address=address[:150],suburb=suburb[:80],price=price,latitude=lat,longitude=lon))
     return result
 
+def station_url(s,region):
+    # Search for the named business, not a dropped pin. Keep links within
+    # FamilienHub 1.0.1's 500-character card limit, including URL encoding.
+    base='https://www.google.com/maps/search/?'
+    def url(query):return base+urllib.parse.urlencode({'api':1,'query':query})
+    def clean(key):return ' '.join(str(s.get(key) or '').split())
+    name,address,suburb=map(clean,('name','address','suburb'))
+    suffix=region+', Australia'
+    if name and (address or suburb):
+        full=url(', '.join(x for x in (name,address,suburb,suffix) if x))
+        if len(full)<=500:return full
+    # Incomplete or unusually long identity: preserve exact coordinates.
+    return url(f"{s['latitude']},{s['longitude']}")
+
 def nearby(rows,p):
-    found=[]
+    found=[];region=provider(p)
     for s in rows:
         km=distance(p['latitude'],p['longitude'],s['latitude'],s['longitude'])
         if km<=p['radius']:
-            found.append({**s,'km':round(km,2),'url':'https://www.google.com/maps/search/?'+urllib.parse.urlencode({'api':1,'query':f"{s['latitude']},{s['longitude']}"})})
+            found.append({**s,'km':round(km,2),'url':station_url(s,region)})
     return sorted(found,key=lambda x:(x['price'],x['km'],x['name']))
 def connect():
     c=state.connect(ID);c.execute('CREATE TABLE IF NOT EXISTS quotes(scope TEXT,day TEXT,payload TEXT,stamp REAL,PRIMARY KEY(scope,day))');return c
@@ -113,7 +127,12 @@ def report(p,t):
     with closing(connect()) as c:
         rows={d:(json.loads(raw),stamp) for d,raw,stamp in c.execute('SELECT day,payload,stamp FROM quotes WHERE scope=?',(key,))}
     def current(d):
-        row=rows.get(d.isoformat());return row[0] if row and 0<=t.timestamp()-row[1]<=(4*3600 if source=='WA' else 2*3600) and (key,d.isoformat()) not in _errors else None
+        row=rows.get(d.isoformat())
+        if not (row and 0<=t.timestamp()-row[1]<=(4*3600 if source=='WA' else 2*3600) and (key,d.isoformat()) not in _errors):return None
+        # Refresh links in cached snapshots on read; no migration or API call.
+        payload=row[0]
+        return {**payload,'cheapest':[{**s,'url':station_url(s,source)} for s in payload['cheapest']],
+                'nearest':{**payload['nearest'],'url':station_url(payload['nearest'],source)} if payload['nearest'] else None}
     cur=current(day); tomorrow=current(day+timedelta(days=1)) if source=='WA' and (t.hour,t.minute)>=(14,30) else None
     history=[]
     for offset in range(7,0,-1):
@@ -240,7 +259,7 @@ async def refresh_nsw(profiles,t):
 
 class HomePlugin(Plugin):
     schedule_minutes=5
-    def __init__(self):super().__init__(id=ID,name='Fuel Price Centre',version='0.2.1')
+    def __init__(self):super().__init__(id=ID,name='Fuel Price Centre',version='0.2.2')
     def routers(self):return [router]
     async def scheduled(self,db):
         if not _lock.locked():

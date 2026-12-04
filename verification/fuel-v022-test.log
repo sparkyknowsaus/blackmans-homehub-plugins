@@ -1,0 +1,12 @@
+.....Countdown direct verification unavailable: OSError
+..Countdown source refresh unavailable: RuntimeError
+........HomeHub BOM refresh failed: OSError
+...FuelWatch refresh failed for product 1 / today: OSError
+FuelWatch refresh failed for product 1 / tomorrow: OSError
+...............FuelWatch refresh failed for product 1 / today: OSError
+FuelWatch refresh failed for product 1 / tomorrow: OSError
+..................................................
+----------------------------------------------------------------------
+Ran 83 tests in 5.099s
+
+OK

@@ -1,0 +1,10 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./plugins/fuelwatch
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: fh-plugin-blackmans-fuelwatch
+  Building wheel for fh-plugin-blackmans-fuelwatch (pyproject.toml): started
+  Building wheel for fh-plugin-blackmans-fuelwatch (pyproject.toml): finished with status 'done'
+  Created wheel for fh-plugin-blackmans-fuelwatch: filename=fh_plugin_blackmans_fuelwatch-0.2.2-py3-none-any.whl size=11768 sha256=efacaeb989ce21051fb32845c9ea691a058352189377445ad454217f2b28d5de
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qw8zwx95/wheels/f2/f2/5e/b439efbc7a1717b4200ef2099ba5c14434ab6e320eef972615
+Successfully built fh-plugin-blackmans-fuelwatch
