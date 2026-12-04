@@ -98,23 +98,26 @@
       ],
       "min_hub_version": "1.0.1"
     },
-   
-{
-  "type": "plugin",
-  "id": "blackmans_fuelwatch",
-  "name": "Fuel Price Centre",
-  "summary": "WA FuelWatch and NSW FuelCheck household fuel prices.",
-  "description": "Independent interstate fuel profiles, suburb search, price comparisons and persistent daily history.",
-  "author": "HomeHub",
-  "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
-  "path": "plugins/fuelwatch",
-  "sha": "d1d3f4600b9f726aea515f0898145fff0122daa9",
-  "version": "0.2.2",
-  "screenshots": [],
-  "tags": ["fuelwatch", "fuelcheck", "fuel", "today"],
-  "min_hub_version": "1.0.1"
-},
-
+    {
+      "type": "plugin",
+      "id": "blackmans_fuelwatch",
+      "name": "Fuel Price Centre",
+      "summary": "WA FuelWatch and NSW FuelCheck household fuel prices.",
+      "description": "Independent interstate fuel profiles, suburb search, price comparisons and persistent daily history.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/fuelwatch",
+      "sha": "d1d3f4600b9f726aea515f0898145fff0122daa9",
+      "version": "0.2.2",
+      "screenshots": [],
+      "tags": [
+        "fuelwatch",
+        "fuelcheck",
+        "fuel",
+        "today"
+      ],
+      "min_hub_version": "1.0.1"
+    },
     {
       "type": "plugin",
       "id": "blackmans_notes",
