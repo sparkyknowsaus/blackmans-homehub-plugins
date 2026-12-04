@@ -87,8 +87,8 @@
   "author": "HomeHub",
   "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "path": "plugins/fuelwatch",
-  "sha": "5514dac6e7254f922e70714aaa551fc699a671de",
-  "version": "0.2.0",
+  "sha": "2cdb5a614e8ca08b5a6479d07bd815fb2fd70120",
+  "version": "0.2.1",
   "screenshots": [],
   "tags": ["fuelwatch", "fuelcheck", "fuel", "today"],
   "min_hub_version": "1.0.1"
