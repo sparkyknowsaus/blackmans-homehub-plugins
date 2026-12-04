@@ -18,7 +18,6 @@
       "tags": ["countdowns", "calendar", "household", "today"],
       "min_hub_version": "1.0.1"
     },
-   
 {
   "type": "plugin",
   "id": "blackmans_weather",
@@ -28,13 +27,12 @@
   "author": "HomeHub",
   "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "path": "plugins/weather",
-  "sha": "97d99a01c95213b3251bad339c1fff9be5680ea4",
-  "version": "0.1.1",
+  "sha": "6fd47ba15f3c1365f2787420f2e2046fed122247",
+  "version": "0.1.2",
   "screenshots": [],
   "tags": ["weather", "uv", "warnings", "today"],
   "min_hub_version": "1.0.1"
 },
-
     {
       "type": "plugin",
       "id": "blackmans_vehicles",
