@@ -18,21 +18,23 @@
       "tags": ["countdowns", "calendar", "household", "today"],
       "min_hub_version": "1.0.1"
     },
-    {
-      "type": "plugin",
-      "id": "blackmans_weather",
-      "name": "Australian Weather Centre",
-      "summary": "Australian weather, UV and WA warning cards.",
-      "description": "Three configurable Today cards for weather, UV forecasts and Bureau of Meteorology warnings.",
-      "author": "HomeHub",
-      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
-      "path": "plugins/weather",
-      "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
-      "version": "0.1.0",
-      "screenshots": [],
-      "tags": ["weather", "uv", "warnings", "today"],
-      "min_hub_version": "1.0.1"
-    },
+   
+{
+  "type": "plugin",
+  "id": "blackmans_weather",
+  "name": "Australian Weather Centre",
+  "summary": "Australian weather, UV and WA warning cards.",
+  "description": "Three configurable Today cards for weather, UV forecasts and Bureau of Meteorology warnings.",
+  "author": "HomeHub",
+  "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+  "path": "plugins/weather",
+  "sha": "97d99a01c95213b3251bad339c1fff9be5680ea4",
+  "version": "0.1.1",
+  "screenshots": [],
+  "tags": ["weather", "uv", "warnings", "today"],
+  "min_hub_version": "1.0.1"
+},
+
     {
       "type": "plugin",
       "id": "blackmans_vehicles",
