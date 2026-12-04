@@ -1,3 +1,4 @@
+
 {
   "version": 1,
   "name": "Blackman's HomeHub Store",
@@ -6,20 +7,60 @@
       "type": "plugin",
       "id": "blackmans_countdowns",
       "name": "HomeHub Countdowns",
-      "summary": "Personal countdowns selected from existing calendar events.",
-      "description": "Select up to five upcoming calendar events using a dedicated management interface, with persistent personal selections and automatic countdown updates.",
+      "summary": "Five shared household calendar countdowns.",
+      "description": "Shared personal and household event countdowns with existing selection migration.",
       "author": "HomeHub",
       "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
       "path": "plugins/countdowns",
-      "sha": "27e5648b7c1ded5b5fa26220ea45ebbae4b677b1",
-      "version": "0.2.0",
+      "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
+      "version": "0.3.0",
       "screenshots": [],
-      "tags": [
-        "countdowns",
-        "calendar",
-        "household",
-        "today"
-      ],
+      "tags": ["countdowns", "calendar", "household", "today"],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_weather",
+      "name": "Australian Weather Centre",
+      "summary": "Australian weather, UV and WA warning cards.",
+      "description": "Three configurable Today cards for weather, UV forecasts and Bureau of Meteorology warnings.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/weather",
+      "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": ["weather", "uv", "warnings", "today"],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_vehicles",
+      "name": "Household Vehicles",
+      "summary": "Shared service and registration countdowns.",
+      "description": "Track servicing and registration dates for two household vehicles without odometer tracking or reminders.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/vehicles",
+      "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": ["vehicles", "service", "registration", "today"],
+      "min_hub_version": "1.0.1"
+    },
+    {
+      "type": "plugin",
+      "id": "blackmans_bins",
+      "name": "Bin Collection",
+      "summary": "Shared household bin collection schedules.",
+      "description": "Configurable collection schedules, bin frequencies, holiday exceptions and optional reminders.",
+      "author": "HomeHub",
+      "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
+      "path": "plugins/bins",
+      "sha": "62e62b0a3b4d90e26fa971272e46be9bfbb1ebf0",
+      "version": "0.1.0",
+      "screenshots": [],
+      "tags": ["bins", "household", "schedule", "today"],
       "min_hub_version": "1.0.1"
     }
   ]
