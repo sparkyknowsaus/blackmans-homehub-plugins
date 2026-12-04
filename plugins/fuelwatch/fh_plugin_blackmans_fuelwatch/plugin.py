@@ -240,7 +240,7 @@ async def refresh_nsw(profiles,t):
 
 class HomePlugin(Plugin):
     schedule_minutes=5
-    def __init__(self):super().__init__(id=ID,name='Fuel Price Centre',version='0.2.0')
+    def __init__(self):super().__init__(id=ID,name='Fuel Price Centre',version='0.2.1')
     def routers(self):return [router]
     async def scheduled(self,db):
         if not _lock.locked():

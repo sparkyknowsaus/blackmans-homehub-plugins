@@ -17,7 +17,7 @@ def credentials():
     return tuple(str(get_setting(k,'') or '').strip() for k in (KEY,SECRET))
 def configured():return all(credentials())
 def request(path,headers,limit):
-    req=urllib.request.Request(BASE+path,headers={'Accept':'application/json','Content-Type':'application/json',**headers})
+    req=urllib.request.Request(BASE+path,headers={'Accept':'application/json','Content-Type':'application/json','User-Agent':'HomeHub-FuelPriceCentre/0.2.0',**headers})
     with urllib.request.build_opener(NoRedirect()).open(req,timeout=15) as response:
         raw=response.read(limit+1)
     if len(raw)>limit:raise ValueError('NSW response too large')

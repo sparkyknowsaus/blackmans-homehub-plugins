@@ -5,8 +5,8 @@
 FuelWatch refresh failed for product 1 / tomorrow: OSError
 ...............FuelWatch refresh failed for product 1 / today: OSError
 FuelWatch refresh failed for product 1 / tomorrow: OSError
-......................
+.......................
 ----------------------------------------------------------------------
-Ran 55 tests in 1.582s
+Ran 56 tests in 1.495s
 
 OK
