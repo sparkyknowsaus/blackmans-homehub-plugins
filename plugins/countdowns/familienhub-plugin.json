@@ -1,8 +1,8 @@
 {
   "id": "blackmans_countdowns",
   "name": "HomeHub Countdowns",
-  "version": "0.1.0",
-  "description": "Shared household countdowns in Perth local time.",
+  "version": "0.2.0",
+  "description": "Personal calendar countdowns with dedicated event selection.",
   "author": "HomeHub",
   "homepage": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
   "min_hub_version": "1.0.1",
@@ -10,46 +10,11 @@
   "entry_point": "fh_plugin_blackmans_countdowns.plugin:CountdownPlugin",
   "settings": [
     {
-      "key": "BLACKMANS_COUNTDOWNS_EVENT_1",
-      "label": "Countdown 1",
-      "help": "Enter DD/MM/YYYY | Event name. Leave blank to omit.",
-      "type": "text",
-      "required": false
-    },
-    {
-      "key": "BLACKMANS_COUNTDOWNS_EVENT_2",
-      "label": "Countdown 2",
-      "help": "Enter DD/MM/YYYY | Event name. Leave blank to omit.",
-      "type": "text",
-      "required": false
-    },
-    {
-      "key": "BLACKMANS_COUNTDOWNS_EVENT_3",
-      "label": "Countdown 3",
-      "help": "Enter DD/MM/YYYY | Event name. Leave blank to omit.",
-      "type": "text",
-      "required": false
-    },
-    {
-      "key": "BLACKMANS_COUNTDOWNS_EVENT_4",
-      "label": "Countdown 4",
-      "help": "Enter DD/MM/YYYY | Event name. Leave blank to omit.",
-      "type": "text",
-      "required": false
-    },
-    {
-      "key": "BLACKMANS_COUNTDOWNS_EVENT_5",
-      "label": "Countdown 5",
-      "help": "Enter DD/MM/YYYY | Event name. Leave blank to omit.",
-      "type": "text",
-      "required": false
-    },
-    {
-      "key": "BLACKMANS_COUNTDOWNS_EVENT_6",
-      "label": "Countdown 6",
-      "help": "Enter DD/MM/YYYY | Event name. Leave blank to omit.",
-      "type": "text",
-      "required": false
+      "key": "BLACKMANS_COUNTDOWNS_MANAGER_URL",
+      "label": "Manager URL",
+      "type": "url",
+      "required": false,
+      "help": "HTTPS address of the countdown manager page."
     }
   ],
   "hosts": [],
