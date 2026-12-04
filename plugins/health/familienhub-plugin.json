@@ -1,7 +1,7 @@
 {
   "id": "blackmans_health",
   "name": "Private Server Health",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Administrator-only read-only host health summary.",
   "author": "HomeHub",
   "min_hub_version": "1.0.1",

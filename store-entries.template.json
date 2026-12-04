@@ -9,7 +9,7 @@
     "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
     "path": "plugins/health",
     "sha": "__BATCH2_COMMIT_SHA__",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "screenshots": [],
     "tags": [
       "health",
@@ -27,7 +27,7 @@
     "repo": "https://github.com/sparkyknowsaus/blackmans-homehub-plugins",
     "path": "plugins/fuelwatch",
     "sha": "__BATCH2_COMMIT_SHA__",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "screenshots": [],
     "tags": [
       "fuelwatch",

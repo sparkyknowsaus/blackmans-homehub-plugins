@@ -1,3 +1,5 @@
+FuelWatch refresh failed for product 1 / today: OSError
+FuelWatch refresh failed for product 1 / tomorrow: OSError
 PASS: browser sign-in, private event selection and migration
 PASS: vehicle browser entry, urgency and reload
 PASS: weather card toggles, source attribution links and safe unavailable status

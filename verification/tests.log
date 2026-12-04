@@ -18,13 +18,17 @@ test_weather_partial_null (test_batch.BatchTests.test_weather_partial_null) ... 
 test_weather_refresh_and_failure (test_batch.BatchTests.test_weather_refresh_and_failure) ... HomeHub BOM refresh failed: OSError
 ok
 test_weather_values (test_batch.BatchTests.test_weather_values) ... ok
-test_fuel_roles_and_conflict (test_batch2.TestBatch2.test_fuel_roles_and_conflict) ... ok
+test_advance_price_can_bridge_missed_day (test_batch2.TestBatch2.test_advance_price_can_bridge_missed_day) ... ok
+test_fuel_roles_and_conflict (test_batch2.TestBatch2.test_fuel_roles_and_conflict) ... FuelWatch refresh failed for product 1 / today: OSError
+FuelWatch refresh failed for product 1 / tomorrow: OSError
+ok
 test_fuel_validation (test_batch2.TestBatch2.test_fuel_validation) ... ok
 test_future_not_history (test_batch2.TestBatch2.test_future_not_history) ... ok
 test_health_backup_age (test_batch2.TestBatch2.test_health_backup_age) ... ok
 test_health_roles (test_batch2.TestBatch2.test_health_roles) ... ok
 test_health_stale_invalid (test_batch2.TestBatch2.test_health_stale_invalid) ... ok
 test_history_and_scope (test_batch2.TestBatch2.test_history_and_scope) ... ok
+test_history_survives_fresh_python_process (test_batch2.TestBatch2.test_history_survives_fresh_python_process) ... ok
 test_host_backup (test_batch2.TestBatch2.test_host_backup) ... ok
 test_host_docker (test_batch2.TestBatch2.test_host_docker) ... ok
 test_host_snapshot_atomic (test_batch2.TestBatch2.test_host_snapshot_atomic) ... ok
@@ -32,10 +36,15 @@ test_observed_metro_feed_contract (test_batch2.TestBatch2.test_observed_metro_fe
 test_parse_distance_restrictions (test_batch2.TestBatch2.test_parse_distance_restrictions) ... ok
 test_parser_rejects_invalid (test_batch2.TestBatch2.test_parser_rejects_invalid) ... ok
 test_price_period (test_batch2.TestBatch2.test_price_period) ... ok
-test_refresh_and_failure (test_batch2.TestBatch2.test_refresh_and_failure) ... FuelWatch refresh failed: OSError
-FuelWatch refresh failed: OSError
+test_refresh_and_failure (test_batch2.TestBatch2.test_refresh_and_failure) ... FuelWatch refresh failed for product 1 / today: OSError
+FuelWatch refresh failed for product 1 / tomorrow: OSError
 ok
+test_save_queues_refresh_and_preserves_scope (test_batch2.TestBatch2.test_save_queues_refresh_and_preserves_scope) ... ok
 test_tomorrow_advice (test_batch2.TestBatch2.test_tomorrow_advice) ... ok
+test_backup_states (test_status_colours.TestStatusColours.test_backup_states) ... ok
+test_docker_states (test_status_colours.TestStatusColours.test_docker_states) ... ok
+test_fuel_advice (test_status_colours.TestStatusColours.test_fuel_advice) ... ok
+test_metric_boundaries (test_status_colours.TestStatusColours.test_metric_boundaries) ... ok
 test_bad_link_fails_closed (test_weather_hotfix.WeatherHotfixTests.test_bad_link_fails_closed) ... ok
 test_card_timestamp_removed_and_attribution_retained (test_weather_hotfix.WeatherHotfixTests.test_card_timestamp_removed_and_attribution_retained) ... ok
 test_feed_redirect_policy_unchanged (test_weather_hotfix.WeatherHotfixTests.test_feed_redirect_policy_unchanged) ... ok
@@ -45,6 +54,6 @@ test_all_cards_link_and_warning_details_retained (test_weather_links.WeatherLink
 test_known_locations_and_unknown (test_weather_links.WeatherLinksTests.test_known_locations_and_unknown) ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 0.319s
+Ran 47 tests in 1.708s
 
 OK

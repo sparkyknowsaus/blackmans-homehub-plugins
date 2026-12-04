@@ -3,7 +3,7 @@ import asyncio, hashlib, json, logging, math, re, time, urllib.request, urllib.p
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from contextlib import closing
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, BackgroundTasks
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 from app.plugins import Plugin
 from app.core.security import get_current_user
@@ -34,7 +34,7 @@ class Update(BaseModel):
 
 def now():return datetime.now(TZ)
 def period(t):return (t-timedelta(hours=6)).date()
-def scope(p):return hashlib.sha256(json.dumps([p['product'],p['latitude'],p['longitude'],p['radius']],separators=(',',':')).encode()).hexdigest()
+def scope(p):return hashlib.sha256(json.dumps([int(p['product']),float(p['latitude']),float(p['longitude']),float(p['radius'])],separators=(',',':')).encode()).hexdigest()
 def distance(a,b,c,d):
     a,b,c,d=map(math.radians,(a,b,c,d));x=math.sin((c-a)/2)**2+math.cos(a)*math.cos(c)*math.sin((d-b)/2)**2
     return 6371*2*math.asin(math.sqrt(min(1,max(0,x))))
@@ -99,7 +99,11 @@ def report(p,t):
     history=[]
     for offset in range(7,0,-1):
         d=day-timedelta(days=offset); row=rows.get(d.isoformat())
-        if row and row[0]['cheapest'] and datetime.fromtimestamp(row[1],TZ).date()>=d:history.append({'day':d.isoformat(),'price':row[0]['cheapest'][0]['price']})
+        if row and row[0]['cheapest']:
+            observed=datetime.fromtimestamp(row[1],TZ)
+            published=(observed.date()==d-timedelta(days=1) and (observed.hour,observed.minute)>=(14,30))
+            if period(observed)==d or published:
+                history.append({'day':d.isoformat(),'price':row[0]['cheapest'][0]['price'],'advance_published':published})
     avg=round(sum(x['price'] for x in history)/7,1) if len(history)==7 else None
     price=cur['cheapest'][0]['price'] if cur and cur['cheapest'] else None
     delta=round(avg-price,1) if avg is not None and price is not None else None
@@ -111,35 +115,43 @@ def report(p,t):
 async def get_config(user=Depends(get_current_user)):
     d=configuration();return {**d,'editable':state.can_edit(user),'reports':[report(p,now()) for p in d['config']['profiles']]}
 @router.put('/config')
-async def put_config(data:Update,user=Depends(state.edit_user)):
-    return state.save(ID,data.revision,data.config.model_dump(mode='json'))
+async def put_config(data:Update,background_tasks:BackgroundTasks,user=Depends(state.edit_user)):
+    saved=state.save(ID,data.revision,data.config.model_dump(mode='json'))
+    background_tasks.add_task(refresh)
+    return saved
+def advice_marker(advice):
+    return {'Excellent day to refuel':'🟢','Good day to refuel':'🟢','Normal pricing':'🟡','Consider waiting':'🟠','Expensive day to refuel':'🔴'}.get(advice,'⚪')
+async def refresh():
+    async with _lock:
+        t=now();profiles=configuration()['config']['profiles']; day=period(t)
+        targets=[('yesterday' if t.hour<6 else 'today',day)]
+        if (t.hour,t.minute)>=(14,30):targets.append(('tomorrow',day+timedelta(days=1)))
+        for product in sorted({p['product'] for p in profiles}):
+            for label,d in targets:
+                relevant=[p for p in profiles if p['product']==product]; keys=tuple(sorted(scope(p) for p in relevant)); k=(product,label,d.isoformat(),keys); last=_attempt.get(k)
+                if last and t.timestamp()-last[0]<(3*3600 if last[1] else 900):continue
+                try:
+                    raw=await asyncio.to_thread(fetch,product,label);rows=parse(raw,d,product)
+                    if not rows:raise ValueError('No usable feed quotes')
+                    for p in relevant:
+                        record(p,d,rows,t);_errors.discard((scope(p),d.isoformat()))
+                    _attempt[k]=(t.timestamp(),True)
+                    LOG.info('FuelWatch refreshed product %s / %s: %s usable stations',product,label,len(rows))
+                except Exception as e:
+                    _attempt[k]=(t.timestamp(),False)
+                    for p in relevant:_errors.add((scope(p),d.isoformat()))
+                    LOG.warning('FuelWatch refresh failed for product %s / %s: %s',product,label,type(e).__name__)
+        for k in list(_attempt):
+            if t.timestamp()-_attempt[k][0]>86400:del _attempt[k]
+        _errors.intersection_update({(scope(p),d.isoformat()) for p in profiles for _,d in targets})
+
 class HomePlugin(Plugin):
-    schedule_minutes=15
-    def __init__(self):super().__init__(id=ID,name='FuelWatch WA',version='0.1.0')
+    schedule_minutes=5
+    def __init__(self):super().__init__(id=ID,name='FuelWatch WA',version='0.1.1')
     def routers(self):return [router]
     async def scheduled(self,db):
-        if _lock.locked():return
-        async with _lock:
-            t=now();profiles=configuration()['config']['profiles']; day=period(t)
-            targets=[('yesterday' if t.hour<6 else 'today',day)]
-            if (t.hour,t.minute)>=(14,30):targets.append(('tomorrow',day+timedelta(days=1)))
-            for product in sorted({p['product'] for p in profiles}):
-                for label,d in targets:
-                    relevant=[p for p in profiles if p['product']==product]; keys=tuple(sorted(scope(p) for p in relevant)); k=(product,label,d.isoformat(),keys); last=_attempt.get(k)
-                    if last and t.timestamp()-last[0]<(3*3600 if last[1] else 900):continue
-                    try:
-                        raw=await asyncio.to_thread(fetch,product,label);rows=parse(raw,d,product)
-                        if not rows:raise ValueError('No usable feed quotes')
-                        for p in relevant:
-                            record(p,d,rows,t);_errors.discard((scope(p),d.isoformat()))
-                        _attempt[k]=(t.timestamp(),True)
-                    except Exception as e:
-                        _attempt[k]=(t.timestamp(),False)
-                        for p in relevant:_errors.add((scope(p),d.isoformat()))
-                        LOG.warning('FuelWatch refresh failed: %s',type(e).__name__)
-            for k in list(_attempt):
-                if t.timestamp()-_attempt[k][0]>86400:del _attempt[k]
-            _errors.intersection_update({(scope(p),d.isoformat()) for p in profiles for _,d in targets})
+        if not _lock.locked():
+            await refresh()
     async def today_cards(self,user,db):
         profiles=configuration()['config']['profiles'];cards=[]
         for i,p in enumerate(profiles,1):
@@ -147,6 +159,6 @@ class HomePlugin(Plugin):
             lines=['Price data unavailable or stale.']
             if cur and not cur['cheapest']:lines=['No unrestricted reported stations in radius.']
             if cur and cur['cheapest']:
-                s=cur['cheapest'][0];link=s['url']; n=cur['nearest'];tom=r['tomorrow']; lines=[f"{r['fuel']} · {s['price']:.1f} c/L",f"{s['name']} · {s['km']:.1f} km straight-line",f"Closest: {n['name']} · {n['price']:.1f} c/L",f"Tomorrow: {tom['cheapest'][0]['price']:.1f} c/L" if tom and tom['cheapest'] else 'Tomorrow: not available',f"7-day avg {r['average']:.1f} c/L · {r['advice']}" if r['average'] is not None else f"History {len(r['history'])}/7 days · building average",'FuelWatch WA · reported prices, check availability']
+                s=cur['cheapest'][0];link=s['url']; n=cur['nearest'];tom=r['tomorrow']; lines=[f"{r['fuel']} · {s['price']:.1f} c/L",f"{s['name']} · {s['km']:.1f} km straight-line",f"Closest: {n['name']} · {n['price']:.1f} c/L",f"Tomorrow: {tom['cheapest'][0]['price']:.1f} c/L" if tom and tom['cheapest'] else 'Tomorrow: not available',f"{advice_marker(r['advice'])} {r['advice']} · Avg {r['average']:.1f} c/L" if r['average'] is not None else f"⚪ History {len(r['history'])}/7 days · building average",'FuelWatch WA · reported prices, check availability']
             cards.append(dict(id=f'fuel{i}',title=('FuelWatch – '+p['name'])[:60],icon='local_shipping',lines=[x[:160] for x in lines],link=link))
         return cards or [dict(id='setup',title='FuelWatch WA',icon='local_shipping',lines=['Configure fuel preferences in HomeHub Control Centre.'],link=HOME)]

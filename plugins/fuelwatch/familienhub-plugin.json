@@ -1,7 +1,7 @@
 {
   "id": "blackmans_fuelwatch",
   "name": "FuelWatch WA",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Household fuel price comparisons and daily history.",
   "author": "HomeHub",
   "min_hub_version": "1.0.1",
