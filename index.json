@@ -22,6 +22,7 @@
       ],
       "min_hub_version": "1.0.1"
     },
+    
     {
       "type": "plugin",
       "id": "blackmans_weather",
