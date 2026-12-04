@@ -113,7 +113,7 @@
   "screenshots": [],
   "tags": ["fuelwatch", "fuelcheck", "fuel", "today"],
   "min_hub_version": "1.0.1"
-}
+},
 
     {
       "type": "plugin",
